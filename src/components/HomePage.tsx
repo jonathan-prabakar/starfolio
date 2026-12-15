@@ -3,6 +3,8 @@ import BlurFade from "@/components/magicui/blur-fade";
 import BlurFadeText from "@/components/magicui/blur-fade-text";
 import { Avatar, AvatarFallback, AvatarImage } from "@/components/ui/avatar";
 import { DATA } from "@/data/resume";
+import { Badge } from "@/components/ui/badge";
+import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import Markdown from "react-markdown";
 import ContactSection from "@/components/section/contact-section";
 import HackathonsSection from "@/components/section/hackathons-section";
@@ -128,7 +130,7 @@ const sectionComponents: Record<string, React.ReactNode> = {
                     )}
                     <div className="flex-1 min-w-0 flex flex-col gap-0.5">
                       <div className="font-semibold leading-none flex items-center gap-2">
-                        <span className="truncate">{education.school}</span>
+                        <span className="min-w-0 wrap-break-word">{education.school}</span>
                         <ArrowUpRight className="h-3.5 w-3.5 text-muted-foreground opacity-0 -translate-x-2 group-hover:opacity-100 group-hover:translate-x-0 transition-all duration-200 shrink-0" aria-hidden />
                       </div>
                       <div className="font-sans text-sm text-muted-foreground">{education.degree}</div>
@@ -138,10 +140,40 @@ const sectionComponents: Record<string, React.ReactNode> = {
                     <span className="whitespace-nowrap">{education.start} - {education.end}</span>
                   </div>
                 </a>
+                <div className="mt-3 space-y-2 pl-11 md:pl-[3.25rem]">
+                  <p className="text-sm text-muted-foreground">{education.honors}</p>
+                  <h3 className="text-sm font-medium">Selected coursework</h3>
+                  <ul className="flex flex-wrap gap-2">
+                    {education.coursework.map((course) => (
+                      <li key={course}>
+                        <Badge variant="secondary">{course}</Badge>
+                      </li>
+                    ))}
+                  </ul>
+                </div>
               </BlurFade>
             ))}
           </div>
         </div>
+      </section>
+    </SectionReveal>
+  ),
+  research: (
+    <SectionReveal>
+      <section id="research" className="flex min-h-0 flex-col gap-y-4">
+        <h2 className="text-xl font-bold">{DATA.sections.research.heading}</h2>
+        {DATA.research.map((research) => (
+          <Card key={research.title} className="space-y-3 border border-border p-4 sm:p-5">
+            <CardHeader className="gap-2">
+              <p className="text-sm text-muted-foreground">{research.type}</p>
+              <CardTitle className="text-lg leading-snug">{research.title}</CardTitle>
+            </CardHeader>
+            <CardContent className="space-y-2 leading-relaxed">
+              <p>{research.description}</p>
+              <p>{research.evaluation}</p>
+            </CardContent>
+          </Card>
+        ))}
       </section>
     </SectionReveal>
   ),

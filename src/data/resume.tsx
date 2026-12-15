@@ -29,6 +29,7 @@ export const DATA = {
     resume: { order: 1.5, enabled: true, heading: "Resume", url: "/resume-2.pdf" },
     work: { order: 2, enabled: true, heading: "Experience", presentLabel: "Present" },
     education: { order: 3, enabled: true, heading: "Education" },
+    research: { order: 3.5, enabled: true, heading: "Research" },
     skills: { order: 4, enabled: true, heading: "Skills" },
     projects: {
       order: 5, enabled: true,
@@ -113,6 +114,8 @@ export const DATA = {
       logoUrl: "https://www.google.com/s2/favicons?domain=utsa.edu&sz=128",
       start: "2025",
       end: "2028",
+      honors: "Inaugural cohort, College of AI, Cyber & Computing College Honors Program",
+      coursework: ["Data Structures", "Computer Programming in C", "Mathematical Foundations of Computer Science"],
     },
   ],
   work: [
@@ -199,6 +202,16 @@ export const DATA = {
       end: "Aug 2024",
       description:
         "Built a full-stack scheduling platform with Flask and SQLAlchemy for athlete availability and appointment booking. Designed relational data models and automated scheduling reminders.",
+    },
+  ],
+  research: [
+    {
+      type: "CS-CURE research proposal and poster",
+      title: "Evaluating Neural Network Compression for Efficient Star–Galaxy Classification",
+      description:
+        "I proposed comparing a ResNet-18 baseline with INT8 quantization, structured pruning, and their combination on SDSS DR8 imagery.",
+      evaluation:
+        "The evaluation plan uses stratified object-level splits and measures macro-F1, per-class recall, model size, peak memory, and CPU inference latency.",
     },
   ],
   projects: [
