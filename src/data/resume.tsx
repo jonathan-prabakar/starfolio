@@ -21,7 +21,7 @@ export const DATA = {
   description:
     "Welcome to my Personal Portfolio! I'm an innovative and persistent CS student, eager to learn and solve problems in a project-based environment.",
   summary:
-    "Current 2nd year undergraduate student majoring in Computer Science. As part of my education, I am an IT Research Assistant, prev. USAA Ascent Scholar, PatientRAG Research Assistant, prev. UTS Bold Careers Intern, and Dean's List recipient. :)",
+    "I'm a computer science undergraduate at UT San Antonio. As a GRAD4C Research Fellow, I study fairness in RNA sequencing (RNA-seq) differential expression analysis. I also contribute to PatientRAG through the CARE AI Lab.",
   avatarUrl: "/photos/jonathan-headshot.png",
   ogImage: "/og_image.png",
   sections: {
@@ -117,6 +117,18 @@ export const DATA = {
   ],
   work: [
     {
+      company: "GRAD4C",
+      href: "",
+      badges: [],
+      location: "San Antonio, TX",
+      title: "GRAD4C Research Fellow",
+      logoUrl: "",
+      start: "Nov 2026",
+      end: undefined,
+      description:
+        "Study fairness in RNA sequencing (RNA-seq) differential expression analysis through a $7,000 GRAD4C fellowship.",
+    },
+    {
       company: "SBDCNet · National Information Clearinghouse",
       href: "https://www.sbdcnet.org/",
       badges: [],
@@ -124,9 +136,9 @@ export const DATA = {
       title: "IT Research Assistant",
       logoUrl: "/photos/sbdcnet.png",
       start: "Sep 2026",
-      end: undefined,
+      end: "Nov 2026",
       description:
-        "Conduct industry, competitor, market, demographic, GIS, and site-selection analysis to evaluate market feasibility, customer areas, and expansion opportunities for small-business clients. Analyze financial and market datasets across multiple industries and translate findings into decision-ready reports supporting business strategy and capital-planning decisions.",
+        "Analyzed market, industry, competitor, demographic, and GIS data to assess site feasibility and expansion opportunities for small businesses. Synthesized financial and market data into reports that informed business strategy and capital planning.",
     },
     {
       company: "CodePath",
@@ -153,10 +165,10 @@ export const DATA = {
         "Integrated RAG with Llama LLMs and clinical ICD-10 datasets to generate structured diagnostic queries for patients and physicians. Built a Streamlit frontend for intuitive interaction with RAG pipeline and LLMs.",
     },
     {
-      company: "ServiceNow",
-      href: "https://cloudflare.com",
+      company: "UTSA Bold Careers",
+      href: "https://www.utsa.edu/",
       badges: [],
-      location: "Remote",
+      location: "San Antonio, TX",
       title: "Application Developer Intern",
       logoUrl: "/photos/f22b1014db13e380d6a102d5ca9619e4.jpg.avif",
       start: "Jan 2026",
@@ -166,17 +178,28 @@ export const DATA = {
     },
     {
       company: "San Antonio Math Include",
-      href: "https://datadoghq.com",
+      href: "",
       badges: [],
-      location: "San Antonio, TX",
-      title: "Python Programming Instructor (ages 8-10)",
+      location: "Remote",
+      title: "Python Programming Instructor",
       logoUrl: "/photos/images.jpeg",
-      start: "June 2023",
-      end: "Aug 2023",
+      start: "Oct 2024",
+      end: "Jun 2025",
       description:
-        "Tutored students in Python programming, applying coding to solve math problems, enhancing skills in algorithms, data structures, and computational logic.",
+        "Taught Python, algorithms, and data structures to 10+ students and incorporated programming into math problem-solving lessons.",
     },
-    
+    {
+      company: "Student-Athlete.co",
+      href: "",
+      badges: [],
+      location: "Waco, TX",
+      title: "Software Engineering Intern",
+      logoUrl: "",
+      start: "Jun 2024",
+      end: "Aug 2024",
+      description:
+        "Built a full-stack scheduling platform with Flask and SQLAlchemy for athlete availability and appointment booking. Designed relational data models and automated scheduling reminders.",
+    },
   ],
   projects: [
     {
