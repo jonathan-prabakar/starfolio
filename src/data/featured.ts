@@ -15,6 +15,6 @@ export const sbdcNetPress = {
   description:
     "UT San Antonio Today covered how student interns help local entrepreneurs. I’m pictured with the team from my time at SBDCNet.",
   href: "https://news.utsa.edu/2026/10/small-businesses-big-lessons-how-ut-san-antonio-interns-help-entrepreneurs-grow/",
-  image: "/photos/utsa-sbdcnet-team.webp",
+  image: "/photos/sbdcnet-team-photo.webp",
   imageAlt: "The UT San Antonio team pictured in the SBDC internship article",
 } as const;

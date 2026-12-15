@@ -25,7 +25,7 @@ export default function FeaturedSection() {
               alt={feature.imageAlt}
               loading="lazy"
               decoding="async"
-              className="aspect-[16/10] w-full object-cover"
+              className="aspect-[12/7] w-full object-cover"
             />
             <div className="flex flex-1 flex-col items-start gap-2 p-4">
               <p className="text-xs font-medium text-muted-foreground">{feature.label}</p>
