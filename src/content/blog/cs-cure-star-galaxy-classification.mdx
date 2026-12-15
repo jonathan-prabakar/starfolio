@@ -1,0 +1,34 @@
+---
+title: "Evaluating Neural Network Compression for Efficient Star–Galaxy Classification"
+publishedAt: "2026-12-15"
+summary: "My CS-CURE research proposal and poster on measuring the accuracy and CPU efficiency of compressed ResNet-18 models for astronomical images."
+image: "/research/cs-cure-presentation.webp"
+---
+
+import { csCureResearch } from "@/data/featured";
+
+At CS-CURE, I presented a proposal to test how model compression affects a classifier that distinguishes stars from galaxies in Sloan Digital Sky Survey images. I wanted to find out how much memory, storage, and CPU time compression could save while preserving performance for both classes.
+
+<figure>
+  <img
+    src={csCureResearch.image}
+    alt={csCureResearch.imageAlt}
+    width="1280"
+    height="960"
+    loading="lazy"
+    decoding="async"
+    className="w-full rounded-xl"
+  />
+  <figcaption>Presenting my star–galaxy classification proposal at CS-CURE.</figcaption>
+</figure>
+
+## What I proposed
+
+The study compares an uncompressed ResNet-18 with three variants using post-training INT8 quantization, structured pruning, and pruning followed by quantization. I proposed using the same preprocessing, held-out images, and CPU hardware across all four variants. The data split keeps each astronomical object in a single subset so its images cannot appear in both training and testing.
+
+I planned to measure accuracy, macro-F1, and recall for stars and galaxies separately, alongside model size, peak memory, and CPU inference latency. Per-class recall helps show whether a faster model loses more predictive quality for one class than the other.
+
+## Research materials
+
+- <a href={csCureResearch.proposal}>Read the full proposal (PDF)</a>
+- <a href={csCureResearch.poster} download>Download the presentation poster (PowerPoint)</a>

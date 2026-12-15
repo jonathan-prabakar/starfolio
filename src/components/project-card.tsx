@@ -30,6 +30,7 @@ interface Props {
   dates: string;
   tags: readonly string[];
   image?: string;
+  imageAlt?: string;
   video?: string;
   links?: readonly {
     icon: React.ReactNode;
@@ -46,6 +47,7 @@ export function ProjectCard({
   dates,
   tags,
   image,
+  imageAlt,
   video,
   links,
   className,
@@ -89,7 +91,7 @@ export function ProjectCard({
               className="w-full h-48 object-cover"
             />
           ) : image ? (
-            <ProjectImage src={image} alt={title} />
+            <ProjectImage src={image} alt={imageAlt ?? title} />
           ) : (
             <div className="w-full h-48 bg-muted" />
           )}

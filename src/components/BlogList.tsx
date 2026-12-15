@@ -1,4 +1,5 @@
 import BlurFade from "@/components/magicui/blur-fade";
+import { csCureResearch } from "@/data/featured";
 import { ChevronRight } from "lucide-react";
 
 const BLUR_FADE_DELAY = 0.04;
@@ -37,6 +38,14 @@ export default function BlogList({ posts, allPostsCount, pagination, pageSize }:
           My personal reflections about web development, life, and more.
         </p>
       </BlurFade>
+
+      <section aria-labelledby="blog-research-heading" className="mb-8 space-y-2 rounded-xl border border-border bg-card p-4 sm:p-5">
+        <h2 id="blog-research-heading" className="text-lg font-semibold">Research</h2>
+        <a href={csCureResearch.href} className="font-medium underline decoration-border underline-offset-4 hover:decoration-current">
+          {csCureResearch.title}
+        </a>
+        <p className="text-sm text-muted-foreground">{csCureResearch.description}</p>
+      </section>
 
       {posts.length > 0 ? (
         <>

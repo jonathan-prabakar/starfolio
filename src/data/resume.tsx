@@ -1,3 +1,4 @@
+import { csCureResearch } from "@/data/featured";
 import { Icons } from "@/components/icons";
 import { House, Library } from "lucide-react";
 import { ReactLight } from "@/components/ui/svgs/reactLight";
@@ -21,12 +22,13 @@ export const DATA = {
   description:
     "Welcome to my Personal Portfolio! I'm an innovative and persistent CS student, eager to learn and solve problems in a project-based environment.",
   summary:
-    "I'm a computer science undergraduate at UT San Antonio. As a GRAD4C Research Fellow, I study fairness in RNA sequencing (RNA-seq) differential expression analysis. I also contribute to PatientRAG through the CARE AI Lab.",
+    "Current 2nd year undergraduate student majoring in Computer Science. As part of my education, I am an IT Research Assistant, prev. USAA Ascent Scholar, PatientRAG Research Assistant, prev. UTS Bold Careers Intern, and Dean's List recipient. :)",
   avatarUrl: "/photos/jonathan-headshot.png",
   ogImage: "/og_image.png",
   sections: {
     about: { order: 1, enabled: true, heading: "About" },
     resume: { order: 1.5, enabled: true, heading: "Resume", url: "/resume-2.pdf" },
+    featured: { order: 1.75, enabled: true },
     work: { order: 2, enabled: true, heading: "Experience", presentLabel: "Present" },
     education: { order: 3, enabled: true, heading: "Education" },
     research: { order: 3.5, enabled: true, heading: "Research" },
@@ -115,7 +117,14 @@ export const DATA = {
       start: "2025",
       end: "2028",
       honors: "Inaugural cohort, College of AI, Cyber & Computing College Honors Program",
-      coursework: ["Data Structures", "Computer Programming in C", "Mathematical Foundations of Computer Science"],
+      coursework: [
+        "Data Structures",
+        "Computer Programming in C",
+        "Mathematical Foundations of Computer Science",
+        "Object-Oriented Programming",
+        "Discrete Mathematical Structures",
+        "Applied Linear Algebra",
+      ],
     },
   ],
   work: [
@@ -130,6 +139,18 @@ export const DATA = {
       end: undefined,
       description:
         "Study fairness in RNA sequencing (RNA-seq) differential expression analysis through a $7,000 GRAD4C fellowship.",
+    },
+    {
+      company: "Cohort for AI Responsibility",
+      href: "https://careonline.github.io",
+      badges: [],
+      location: "San Antonio, TX",
+      title: "Undergraduate Research Assistant",
+      logoUrl: "/photos/Screenshot 2026-08-03 at 7.30.21 AM.png",
+      start: "Nov 2025",
+      end: undefined,
+      description:
+        "Integrated RAG with Llama LLMs and clinical ICD-10 datasets to generate structured diagnostic queries for patients and physicians. Built a Streamlit frontend for intuitive interaction with RAG pipeline and LLMs.",
     },
     {
       company: "SBDCNet · National Information Clearinghouse",
@@ -154,18 +175,6 @@ export const DATA = {
       end: "Aug 2026",
       description:
         "Up-skilling in a 10-week applied AI engineering program focused on supervised, project-based development, Python, RAG, debugging, testing, and Git version control. Building software and AI projects while applying responsible AI and modern development practices.",
-    },
-    {
-      company: "Cohort for AI Responsibility",
-      href: "https://careonline.github.io",
-      badges: [],
-      location: "San Antonio, TX",
-      title: "Undergraduate Research Assistant",
-      logoUrl: "/photos/Screenshot 2026-08-03 at 7.30.21 AM.png",
-      start: "Nov 2025",
-      end: undefined,
-      description:
-        "Integrated RAG with Llama LLMs and clinical ICD-10 datasets to generate structured diagnostic queries for patients and physicians. Built a Streamlit frontend for intuitive interaction with RAG pipeline and LLMs.",
     },
     {
       company: "UTSA Bold Careers",
@@ -207,7 +216,7 @@ export const DATA = {
   research: [
     {
       type: "CS-CURE research proposal and poster",
-      title: "Evaluating Neural Network Compression for Efficient Star–Galaxy Classification",
+      ...csCureResearch,
       description:
         "I proposed comparing a ResNet-18 baseline with INT8 quantization, structured pruning, and their combination on SDSS DR8 imagery.",
       evaluation:
@@ -215,6 +224,29 @@ export const DATA = {
     },
   ],
   projects: [
+    {
+      title: "Star–Galaxy Classification",
+      href: csCureResearch.href,
+      dates: "CS-CURE research proposal",
+      active: true,
+      description: csCureResearch.description,
+      technologies: ["ResNet-18", "SDSS DR8", "Model Compression"],
+      links: [
+        {
+          type: "Proposal",
+          href: csCureResearch.proposal,
+          icon: <Icons.globe className="size-3" />,
+        },
+        {
+          type: "Poster",
+          href: csCureResearch.poster,
+          icon: <Icons.globe className="size-3" />,
+        },
+      ],
+      image: csCureResearch.image,
+      imageAlt: csCureResearch.imageAlt,
+      video: "",
+    },
     {
       title: "The Real SaaS — Direct Solution",
       href: "https://jonathanp567538.substack.com/p/the-real-saas",

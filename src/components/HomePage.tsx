@@ -6,6 +6,7 @@ import { DATA } from "@/data/resume";
 import { Badge } from "@/components/ui/badge";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import Markdown from "react-markdown";
+import FeaturedSection from "@/components/section/featured-section";
 import ContactSection from "@/components/section/contact-section";
 import HackathonsSection from "@/components/section/hackathons-section";
 import PhotosSection from "@/components/section/photos-section";
@@ -86,6 +87,11 @@ const sectionComponents: Record<string, React.ReactNode> = {
           <ResumeSection />
         </BlurFade>
       </section>
+    </SectionReveal>
+  ),
+  featured: (
+    <SectionReveal>
+      <FeaturedSection />
     </SectionReveal>
   ),
   work: (
@@ -171,6 +177,11 @@ const sectionComponents: Record<string, React.ReactNode> = {
             <CardContent className="space-y-2 leading-relaxed">
               <p>{research.description}</p>
               <p>{research.evaluation}</p>
+              <div className="flex flex-wrap gap-x-4 gap-y-2 pt-2 text-sm font-medium text-foreground">
+                <a className="underline underline-offset-4" href={research.proposal}>Open proposal PDF</a>
+                <a className="underline underline-offset-4" href={research.poster} download>Download poster (PowerPoint)</a>
+                <a className="underline underline-offset-4" href={research.href}>Read the write-up</a>
+              </div>
             </CardContent>
           </Card>
         ))}
