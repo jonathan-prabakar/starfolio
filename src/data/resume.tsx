@@ -130,11 +130,11 @@ export const DATA = {
   work: [
     {
       company: "GRAD4C",
-      href: "",
+      href: "https://grads4c.ncat.edu/",
       badges: [],
       location: "San Antonio, TX",
       title: "GRAD4C Research Fellow",
-      logoUrl: "",
+      logoUrl: "/photos/grads-4c.webp",
       start: "Nov 2026",
       end: undefined,
       description:
