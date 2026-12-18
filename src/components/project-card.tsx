@@ -1,3 +1,4 @@
+import ResponsiveImage from "@/components/responsive-image";
 /* eslint-disable @next/next/no-img-element */
 
 import { Badge } from "@/components/ui/badge";
@@ -14,7 +15,8 @@ function ProjectImage({ src, alt }: { src: string; alt: string }) {
   }
 
   return (
-    <img
+    <ResponsiveImage
+      sizes="(min-width: 640px) 22rem, calc(100vw - 3rem)"
       src={src}
       alt={alt}
       className="w-full h-48 object-cover"

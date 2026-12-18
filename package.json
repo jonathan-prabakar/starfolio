@@ -9,11 +9,13 @@
     "node": ">=22.12.0"
   },
   "scripts": {
-    "dev": "astro dev",
-    "build": "astro build",
+    "dev": "node scripts/optimize-images.mjs && astro dev",
+    "build": "node scripts/optimize-images.mjs && astro build",
     "preview": "astro preview",
     "astro": "astro",
-    "generate-types": "wrangler types"
+    "generate-types": "wrangler types",
+    "check": "node scripts/optimize-images.mjs && astro check",
+    "test:images": "node --test tests/image-loading.test.mjs"
   },
   "dependencies": {
     "@astrojs/cloudflare": "^13.3.0",
@@ -62,6 +64,7 @@
   },
   "devDependencies": {
     "@astrojs/check": "^0.9.9",
-    "typescript": "^6.0.3"
+    "typescript": "^6.0.3",
+    "sharp": "^0.34.5"
   }
 }

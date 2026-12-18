@@ -1,7 +1,7 @@
 import React from "react";
 import BlurFade from "@/components/magicui/blur-fade";
 import BlurFadeText from "@/components/magicui/blur-fade-text";
-import { Avatar, AvatarFallback, AvatarImage } from "@/components/ui/avatar";
+import ResponsiveImage from "@/components/responsive-image";
 import { DATA } from "@/data/resume";
 import { Badge } from "@/components/ui/badge";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
@@ -53,7 +53,7 @@ function SectionReveal({ children }: { children: React.ReactNode }) {
 
   return (
     <motion.div
-      initial={{ opacity: 0, y: 24 }}
+      initial={false}
       whileInView={{ opacity: 1, y: 0 }}
       viewport={{ once: true, margin: "-80px" }}
       transition={{ duration: 0.5, ease: "easeOut" }}
@@ -126,8 +126,11 @@ const sectionComponents: Record<string, React.ReactNode> = {
                 >
                   <div className="flex items-center gap-x-3 flex-1 min-w-0">
                     {education.logoUrl ? (
-                      <img
+                      <ResponsiveImage
                         src={education.logoUrl}
+                        width={40}
+                        height={40}
+                        sizes="(min-width: 768px) 2.5rem, 2rem"
                         alt={education.school}
                         className="size-8 md:size-10 p-1 border rounded-full shadow ring-2 ring-border overflow-hidden object-contain flex-none"
                       />
@@ -272,16 +275,20 @@ export default function HomePage() {
                 </a>
               </BlurFade>
             </div>
-            <BlurFade delay={BLUR_FADE_DELAY} className="order-1 md:order-2">
+            <BlurFade delay={BLUR_FADE_DELAY} className="order-1 shrink-0 md:order-2">
               <div className="relative w-fit">
                 <div
                   aria-hidden
                   className="absolute -inset-4 -z-10 rounded-full bg-[conic-gradient(from_180deg,theme(colors.primary/25%),transparent,theme(colors.zinc.400/25%),transparent)] blur-2xl motion-safe:animate-pulse"
                 />
-                <Avatar className="size-24 md:size-32 border rounded-full shadow-lg ring-4 ring-muted">
-                  <AvatarImage alt={DATA.name} src={DATA.avatarUrl} />
-                  <AvatarFallback>{DATA.initials}</AvatarFallback>
-                </Avatar>
+                <ResponsiveImage
+                  alt={DATA.name}
+                  src={DATA.avatarUrl}
+                  loading="eager"
+                  fetchPriority="high"
+                  sizes="(min-width: 768px) 8rem, 6rem"
+                  className="size-24 md:size-32 border rounded-full shadow-lg ring-4 ring-muted object-cover object-center"
+                />
               </div>
             </BlurFade>
           </div>

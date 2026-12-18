@@ -28,6 +28,7 @@ export default function ResumeSection() {
       <div className="overflow-hidden rounded-xl border border-border bg-muted/30 shadow-sm ring-2 ring-border/20">
         {/* Desktop/tablet: inline PDF. Uses Google's viewer-friendly iframe which renders in Chrome, Firefox and Safari. */}
         <iframe
+          loading="lazy"
           src={`${url}#view=FitH&toolbar=1`}
           title="Resume"
           className="hidden h-[560px] w-full sm:block"

@@ -1,3 +1,4 @@
+import ResponsiveImage from "@/components/responsive-image";
 import { FlickeringGrid } from "@/components/magicui/flickering-grid";
 import { DATA } from "@/data/resume";
 import { Mail } from "lucide-react";
@@ -22,7 +23,8 @@ export default function ContactSection() {
       <div className="relative flex flex-col items-center gap-6 sm:flex-row sm:gap-8">
         <div className="relative shrink-0">
           <div className="absolute inset-0 rounded-full bg-primary/20 blur-xl" aria-hidden />
-          <img
+          <ResponsiveImage
+            sizes="(min-width: 640px) 8rem, 6rem"
             src="/pfp2.jpg"
             alt={DATA.name}
             className="relative size-24 rounded-full border-2 border-primary/30 object-cover shadow-lg ring-4 ring-primary/10 sm:size-32"

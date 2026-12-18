@@ -1,5 +1,4 @@
-import { AnimatePresence, motion, useInView, useReducedMotion, type Variants } from "motion/react";
-import { useRef } from "react";
+import { AnimatePresence, motion, useReducedMotion, type Variants } from "motion/react";
 
 interface BlurFadeProps {
   children: React.ReactNode;
@@ -22,17 +21,9 @@ const BlurFade = ({
   duration = 0.4,
   delay = 0,
   yOffset = 6,
-  inView = false,
-  inViewMargin = "-50px",
   blur = "6px",
 }: BlurFadeProps) => {
-  const ref = useRef(null);
   const reduceMotion = useReducedMotion();
-  const inViewResult = useInView(ref, {
-    once: true,
-    ...(inViewMargin ? { margin: inViewMargin as any } : {})
-  });
-  const isInView = !inView || inViewResult;
   const defaultVariants: Variants = reduceMotion
     ? {
         hidden: { opacity: 0 },
@@ -46,9 +37,8 @@ const BlurFade = ({
   return (
     <AnimatePresence>
       <motion.div
-        ref={ref}
-        initial="hidden"
-        animate={isInView ? "visible" : "hidden"}
+        initial={false}
+        animate="visible"
         exit="hidden"
         variants={combinedVariants}
         transition={{

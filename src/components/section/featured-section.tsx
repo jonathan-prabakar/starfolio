@@ -1,3 +1,4 @@
+import ResponsiveImage from "@/components/responsive-image";
 import { ArrowUpRight } from "lucide-react";
 import { csCureResearch, sbdcNetPress } from "@/data/featured";
 
@@ -20,7 +21,8 @@ export default function FeaturedSection() {
       <div className="grid gap-4 sm:grid-cols-2">
         {features.map((feature) => (
           <article key={feature.href} className="flex min-w-0 flex-col overflow-hidden rounded-xl border border-border bg-background/70">
-            <img
+            <ResponsiveImage
+              sizes="(min-width: 640px) 21rem, calc(100vw - 5rem)"
               src={feature.image}
               alt={feature.imageAlt}
               loading="lazy"

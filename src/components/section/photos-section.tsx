@@ -1,3 +1,4 @@
+import ResponsiveImage from "@/components/responsive-image";
 import { DATA } from "@/data/resume";
 
 export default function PhotosSection() {
@@ -17,7 +18,8 @@ export default function PhotosSection() {
           {[col1, col2, col3].map((col, idx) => (
             <div key={idx} className="flex flex-col gap-4">
               {col.map((photo) => (
-                <img
+                <ResponsiveImage
+                  sizes="(min-width: 768px) 14rem, calc(100vw - 3rem)"
                   key={photo.src}
                   src={photo.src}
                   alt={photo.alt}

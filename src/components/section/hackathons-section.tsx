@@ -1,3 +1,4 @@
+import ResponsiveImage from "@/components/responsive-image";
 /* eslint-disable @next/next/no-img-element */
 import { Badge } from "@/components/ui/badge";
 import { DATA } from "@/data/resume";
@@ -31,7 +32,7 @@ export default function HackathonsSection() {
             return (
             <motion.div
               key={hackathon.title + hackathon.dates}
-              initial={reduceMotion ? false : { opacity: 0, y: 16 }}
+              initial={false}
               whileInView={reduceMotion ? undefined : { opacity: 1, y: 0 }}
               viewport={{ once: true, margin: "-80px" }}
               transition={{ duration: 0.4, ease: "easeOut", delay: index * 0.06 }}
@@ -39,7 +40,10 @@ export default function HackathonsSection() {
               <TimelineItem className="w-full flex items-start justify-between gap-3 sm:gap-6">
                 <TimelineConnectItem className="flex items-start justify-center">
                   {hackathon.image ? (
-                    <img
+                    <ResponsiveImage
+                      width={40}
+                      height={40}
+                      sizes="2.5rem"
                       src={hackathon.image}
                       alt={hackathon.title}
                       className={`size-10 bg-card z-10 shrink-0 overflow-hidden p-1 border rounded-full shadow ring-2 ring-border object-contain flex-none ${isWinner ? "ring-amber-400" : ""}`}

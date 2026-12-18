@@ -1,3 +1,4 @@
+import ResponsiveImage from "@/components/responsive-image";
 /* eslint-disable @next/next/no-img-element */
 import { useState } from "react";
 import {
@@ -20,7 +21,10 @@ function LogoImage({ src, alt }: { src: string; alt: string }) {
   }
 
   return (
-    <img
+    <ResponsiveImage
+      width={40}
+      height={40}
+      sizes="(min-width: 768px) 2.5rem, 2rem"
       src={src}
       alt={alt}
       className="size-8 md:size-10 p-1 border rounded-full shadow ring-2 ring-border overflow-hidden object-contain flex-none"
